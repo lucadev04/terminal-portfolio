@@ -1,13 +1,16 @@
 <script>
+    import TerminalCli from "./terminal-cli.svelte";
     let open = $state(false)
 </script>
 
 <terminal-window>
     <top-bar>
+        <p class="justify-center">Terminal</p>
         <button-min><span></span></button-min>
         <button-max><span></span></button-max>
         <button-close><span></span></button-close>
     </top-bar>
+    <TerminalCli />
 </terminal-window>
 
 <style>
@@ -33,6 +36,15 @@
         align-items: center;
         gap: 8px;
         padding-right: 10px;
+    }
+
+    top-bar p {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        color: white;
+        margin: 0;
+        pointer-events: none;
     }
 
     button-min {
